@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-wrapper">
+    <form method="post" class="auth-form">
+            <h2>Вход в систему</h2>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {% for error in form.non_field_errors %}
+                    <p class="error-message" style="color: red;font-size: 13px; display: block; margin-top: 5px;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <p>
+            <label>Имя пользователя:</label>
+            {{ form.username }}
+        </p>
+        <p>
+            <label>Пароль:</label>
+            {{ form.password }}
+        </p>
+        <button type="submit" class="action-btn">Войти</button>
+        <div class="auth-switch">
+            Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

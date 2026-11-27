@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>Выберите учебный материал</h2>
+    <main class="container">
+        <h2>Выберите учебный материал</h2>
 
     <form method="get" class="filter-form">
         <!-- Блок фильтров -->
@@ -126,4 +127,5 @@
             <a href="?page={{ page_obj.next_page_number }}{% if request.GET.sort_field1 %}&sort_field1={{ request.GET.sort_field1 }}&sort_dir1={{ request.GET.sort_dir1 }}{% endif %}">Вперед</a>
         {% endif %}
     </div>
-{% endblock %}
+    </main>
+ {% endblock %}   

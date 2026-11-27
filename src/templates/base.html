@@ -11,14 +11,25 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="/">Каталог</a>
-            <nav>
-                <a href="/admin/" target="_blank">Админ-панель</a>
-            </nav>
+            <div class="header-buttons">
+                {% if user.is_authenticated %}
+                    {% if user.is_staff %}
+                        <a href="/admin/" target="_blank">Админ-панель</a>  
+                    {% endif %}
+                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" style="margin-right: 15px;">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Вход</a>
+                    <a href="{% url 'register' %}" style="margin-right: 15px;">Регистрация</a>
+                {% endif %}
+            </div>
         </div>
     </header>
 
-    <main class="container">
-        {% block content %}{% endblock %}
-    </main>
+        
+    {% block content %}{% endblock %}
+
 </body>
 </html>
