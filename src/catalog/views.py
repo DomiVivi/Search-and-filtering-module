@@ -2,6 +2,9 @@ from django.shortcuts import render
 from django.core.paginator import Paginator
 import json
 import hashlib
+from django.contrib.auth.forms import UserCreationForm
+from django.urls import reverse_lazy
+from django.views import generic
 
 from .models import EducationalMaterial, Author, Type, Year, Tag, Cache
 
@@ -104,3 +107,9 @@ def get_filtered_materials(request):
         materials = materials.order_by(*order_by_list)
 
     return materials
+
+
+class SignUpView(generic.CreateView):
+    form_class = UserCreationForm
+    success_url = reverse_lazy("login")
+    template_name = "registration/register.html"

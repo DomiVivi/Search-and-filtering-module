@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-wrapper">
+    <form method="post"  class="auth-form">
+        <h2>Регистрация</h2>
+        {% csrf_token %}
+        {% for field in form %}
+            <p>
+                <label>{{ field.label }}:</label>
+                {{ field }}
+
+                {% if field.errors %}
+                    <span style="color: red;font-size: 13px; display: block; margin-top: 5px;">{{ field.errors.0 }}</span>
+                {% endif %}
+            </p>
+        {% endfor %}
+        <button type="submit" class="action-btn">Создать аккаунт</button>
+        <div class="auth-switch">
+            Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
