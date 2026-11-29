@@ -6,3 +6,4 @@ pylint
 pylint-django
 pre-commit
 djangorestframework
+coverage
