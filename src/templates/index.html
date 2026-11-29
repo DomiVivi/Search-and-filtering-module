@@ -4,7 +4,7 @@
     <main class="container">
         <h2>Выберите учебный материал</h2>
 
-    <form method="get" class="filter-form">
+    <form method="get" class="filter-form" id="filter-form">
         <!-- Блок фильтров -->
         <div class="filters-section">
             <strong>Фильтры</strong>
@@ -118,28 +118,36 @@
     <!-- Пагинация -->
     <div class="pagination">
        {% if page_obj.has_previous %}
-            <a href="?page={{ page_obj.previous_page_number }}
-                {% if request.GET.type %}&type={{ request.GET.type }}{% endif %}
-                {% if request.GET.author %}&author={{ request.GET.author }}{% endif %}
-                {% if request.GET.year %}&year={{ request.GET.year }}{% endif %}
-                {% if request.GET.tag %}&tag={{ request.GET.tag }}{% endif %}
-                {% if request.GET.sort_field1 %}&sort_field1={{ request.GET.sort_field1 }}&sort_dir1={{ request.GET.sort_dir1 }}{% endif %}
-                {% if request.GET.sort_field2 %}&sort_field2={{ request.GET.sort_field2 }}&sort_dir2={{ request.GET.sort_dir2 }}{% endif %}
-            ">&laquo; Назад</a>
+           <a href="?page={{ page_obj.previous_page_number }}" class="page-link">&laquo; Назад</a>
         {% endif %}
 
         <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
 
        {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}
-                {% if request.GET.type %}&type={{ request.GET.type }}{% endif %}
-                {% if request.GET.author %}&author={{ request.GET.author }}{% endif %}
-                {% if request.GET.year %}&year={{ request.GET.year }}{% endif %}
-                {% if request.GET.tag %}&tag={{ request.GET.tag }}{% endif %}
-                {% if request.GET.sort_field1 %}&sort_field1={{ request.GET.sort_field1 }}&sort_dir1={{ request.GET.sort_dir1 }}{% endif %}
-                {% if request.GET.sort_field2 %}&sort_field2={{ request.GET.sort_field2 }}&sort_dir2={{ request.GET.sort_dir2 }}{% endif %}
-            ">&raquo; Вперед</a>
+           <a href="?page={{ page_obj.next_page_number }}" class="page-link">Вперед &raquo;</a>
         {% endif %}
     </div>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const pageLinks = document.querySelectorAll('.page-link');
+                const filterForm = document.getElementById('filter-form');
+                
+                if (filterForm && pageLinks.length > 0) {
+                    const formData = new FormData(filterForm);
+                    let params = "";
+                    
+                    for (let [key, value] of formData.entries()) {
+                        if (value) { 
+                            params += `&${key}=${value}`;
+                        }
+                    }
+                    
+                    pageLinks.forEach(link => {
+                        link.href += params;
+                    });
+                }
+            });
+        </script>
     </main>
  {% endblock %}   
