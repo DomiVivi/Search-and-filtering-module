@@ -54,5 +54,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           MINIMUM_GREEN: 80
           MINIMUM_ORANGE: 70
-          COVERAGE_XML_PATH: src/coverage.xml
+          COVERAGE_PATH: src/coverage.xml
       # Runs a set of commands using the runners shell
