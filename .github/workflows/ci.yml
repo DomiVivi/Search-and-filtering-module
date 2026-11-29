@@ -47,6 +47,7 @@ jobs:
       - name: Run Tests with Coverage
         env:
           USE_SQLITE_FOR_TESTS: "1"
+          COVERAGE_RCFILE: ../pyproject.toml 
         run: |
           cd src
           coverage run manage.py test tests
