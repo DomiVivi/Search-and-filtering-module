@@ -1,5 +1,9 @@
-[tool.coverage.run]
-relative_files = true
-source = [
-    "src"
-]
+[run]
+relative_files = True
+source = src
+
+[report]
+omit =
+    */migrations/*
+    */tests/*
+    manage.py
