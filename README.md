@@ -3,7 +3,7 @@
 Реализована фасетная фильтрация, многоуровневая сортировка, пагинация, кэширование запросов в БД, REST API с курсорной пагинацией и система авторизации.
 
 [![CI](https://github.com/DomiVivi/Search-and-filtering-module/actions/workflows/ci.yml/badge.svg)](https://github.com/DomiVivi/Search-and-filtering-module/actions)
-![Coverage]()
+![Coverage](https://img.shields.io/badge/coverage-90%25-green)
 
 ## Архитектура
 Проект разделен на логические модули:
@@ -18,13 +18,16 @@
 1. Клонируйте репозиторий:
    ```bash
    git clone https://github.com/DomiVivi/Search-and-filtering-module.git
+   ```
 2. Создайте и активируйте виртуальное окружение:
     ```bash
     python -m venv venv
     source venv/Scripts/activate
+    ```
 3. Установите зависимости:
     ```bash
     pip install -r requirements.txt
+    ```
 4. Настройте подключение к SQL Server в src/config/settings.py (блок DATABASES)
 Пример:
     ```python
@@ -40,16 +43,20 @@
             },
         }
     }
+    ```
 5. Примените миграции:
     ```bash
     cd src
     python manage.py migrate
+    ```
 6. Создайте администратора:
     ```bash 
     python manage.py createsuperuser
+    ```
 7. Запустите сервер:
     ```bash 
     python manage.py runserver
+    ```
 
 
 ## Примеры использования API
@@ -74,3 +81,22 @@
         }
     ]
 }
+```
+## Скриншоты
+Админ-панель
+<img width="1884" height="913" alt="image" src="https://github.com/user-attachments/assets/f4bbdc80-18ec-447f-8d14-861b5aaaf93f" />
+Главная страница для админа
+<img width="1495" height="852" alt="image" src="https://github.com/user-attachments/assets/1793ba7b-ada0-4696-a711-47ed0f956c46" />
+Главная страница до входа
+<img width="1505" height="854" alt="image" src="https://github.com/user-attachments/assets/08e954e2-3554-45f0-8fbe-ee9975d21027" />
+Регистрация
+<img width="1519" height="771" alt="image" src="https://github.com/user-attachments/assets/1859be4e-5b85-45fc-86ab-3742c67c536c" />
+Вход
+<img width="1451" height="779" alt="image" src="https://github.com/user-attachments/assets/7193ac02-ad2a-4598-ab7d-2e4584f8a442" />
+Главная страница для пользователя
+<img width="1444" height="845" alt="image" src="https://github.com/user-attachments/assets/3627de95-ada2-482d-9368-7611e90fbf9c" />
+
+
+
+
+
