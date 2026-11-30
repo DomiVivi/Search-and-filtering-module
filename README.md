@@ -95,6 +95,9 @@
 <img width="1451" height="779" alt="image" src="https://github.com/user-attachments/assets/7193ac02-ad2a-4598-ab7d-2e4584f8a442" />
 Главная страница для пользователя
 <img width="1444" height="845" alt="image" src="https://github.com/user-attachments/assets/3627de95-ada2-482d-9368-7611e90fbf9c" />
+REST API с курсорной пагинацией
+<img width="1523" height="873" alt="image" src="https://github.com/user-attachments/assets/2357802b-8a92-403b-9b0d-bd0772961473" />
+
 
 
 
