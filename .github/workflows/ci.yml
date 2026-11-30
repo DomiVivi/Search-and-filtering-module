@@ -50,7 +50,7 @@ jobs:
           PYTHONPATH: src  
         run: |
           cd src
-          coverage run manage.py test tests
+          coverage run --rcfile=.coveragerc src/manage.py test tests
           coverage report -m
           coverage xml
 
