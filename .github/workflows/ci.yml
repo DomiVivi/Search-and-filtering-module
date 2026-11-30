@@ -49,15 +49,9 @@ jobs:
           USE_SQLITE_FOR_TESTS: "1"
           PYTHONPATH: src  
         run: |
-          cd src
           coverage run --rcfile=.coveragerc src/manage.py test tests
           coverage report -m
           coverage xml
-
-      - name: Coverage Comment
-        uses: py-cov-action/python-coverage-comment-action@v3
-        with:
-          GITHUB_TOKEN: ${{ github.token }}
-          MINIMUM_GREEN: 80
-          MINIMUM_ORANGE: 70
+          echo "## Отчет о покрытии" >> $GITHUB_STEP_SUMMARY
+          coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
       # Runs a set of commands using the runners shell
